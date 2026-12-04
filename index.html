@@ -1,756 +1,348 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="favicon.png" />
-<title>Eaftada Tasin Eafti — Geoscience Tools</title>
-<meta name="description" content="Open, in-browser tools for structural geology, mineralogy, geochemistry, hydrology, and planetary science.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eaftada</title>
+<meta name="description" content="Free geological tools in your browser, and an open research lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   TOKENS
-   ============================================================ */
 :root{
-  --basalt:       #14120F;
-  --basalt-2:     #1C1914;
-  --basalt-3:     #221E17;
-  --limestone:    #EDE6D6;
-  --limestone-70: rgba(237,230,214,0.7);
-  --limestone-45: rgba(237,230,214,0.45);
-  --hairline:     rgba(237,230,214,0.12);
-  --hairline-str: rgba(237,230,214,0.22);
-
-  --rust:      #C06736;
-  --rust-dim:  #7A4224;
-  --malachite: #5C9683;
-  --ochre:     #D9B23C;
-  --slate:     #7A8FA6;
-
-  --display: 'Zilla Slab', Georgia, serif;
-  --body:    'Public Sans', -apple-system, sans-serif;
-  --mono:    'IBM Plex Mono', 'Courier New', monospace;
-
-  --max: 1180px;
+  --bg:#FCFBFF; --surface:#F4F1FC; --text:#1E1A2E; --dim:#5A5474; --faint:#8A84A2;
+  --line:#E2DDF2; --line-str:#CFC8E8;
+  --p:#6C58C2; --p-soft:#E7E1FA; --p-mid:#C0B4F0;
+  --g:#5CCB8B; --g-ink:#062414; --g-text:#23764A; --g-soft:#CDEFD9; --g-mid:#8FDCAB;
+  --display:'Zilla Slab',Georgia,serif; --body:'Public Sans',-apple-system,sans-serif; --mono:'IBM Plex Mono','Courier New',monospace;
+  --bar:56px; --sb:232px;
+  box-sizing:border-box;
 }
-
+:root[data-theme="dark"]{
+  --bg:#0F0C1A; --surface:#171326; --text:#EEEAFB; --dim:rgba(238,234,251,.72); --faint:rgba(238,234,251,.45);
+  --line:rgba(190,170,255,.14); --line-str:rgba(190,170,255,.28);
+  --p:#B49CFF; --p-soft:#241C42; --p-mid:#3A2E66;
+  --g:#34D399; --g-ink:#04210F; --g-text:#5BE3AE; --g-soft:#10302B; --g-mid:#1E6B4E; color-scheme:dark;
+}
 *{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
-body{
-  margin:0;
-  background:var(--basalt);
-  color:var(--limestone);
-  font-family:var(--body);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3{ font-family:var(--display); margin:0; color:var(--limestone); }
-p{ margin:0; }
-a{ color:inherit; }
-button{ font-family:inherit; }
-::selection{ background:var(--rust); color:var(--basalt); }
-:focus-visible{ outline:2px solid var(--ochre); outline-offset:3px; }
+body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6; -webkit-font-smoothing:antialiased; transition:background .3s,color .3s; }
+h1,h2{ font-family:var(--display); margin:0; font-weight:600; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--p); outline-offset:2px; }
 
-.eyebrow{
-  font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--limestone-45);
+/* top bar */
+.bar{
+  position:fixed; top:0; left:0; right:0; z-index:60; height:calc(var(--bar) + env(safe-area-inset-top,0px));
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  display:flex; align-items:center; gap:14px; background:var(--bg); border-bottom:1px solid var(--line); transition:background .3s;
 }
-.wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+.icon-btn{ width:40px; height:40px; border-radius:8px; border:1px solid transparent; background:none; cursor:pointer; display:grid; place-items:center; }
+.icon-btn:hover{ background:var(--surface); border-color:var(--line); }
+.burger{ width:20px; display:grid; gap:5px; }
+.burger i{ display:block; height:2px; border-radius:2px; background:var(--text); }
+.logo{ display:flex; align-items:center; gap:9px; font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.02em; }
+.logo .mark{ width:26px; height:26px; border-radius:6px; display:block; }
+.logo i{ font-style:normal; color:var(--g-text); }
+.bar .spacer{ flex:1; }
+.theme-row{ margin-top:auto; display:flex; align-items:center; gap:10px; width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-size:14px; color:var(--dim); text-align:left; }
+.theme-row:hover{ border-color:var(--p); color:var(--text); }
+.theme-row svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.theme-row .moon{ display:none; }
+:root[data-theme="dark"] .theme-row .sun{ display:none; }
+:root[data-theme="dark"] .theme-row .moon{ display:block; }
 
-@media (max-width:640px){ .wrap{ padding:0 20px; } }
+/* sidebar */
+.sidebar{
+  position:fixed; z-index:50; left:0; bottom:0; top:calc(var(--bar) + env(safe-area-inset-top,0px)); width:var(--sb);
+  background:var(--bg); border-right:1px solid var(--line); padding:20px 14px; display:flex; flex-direction:column; gap:2px;
+  transition:transform .28s ease, background .3s;
+}
+.sidebar a{ padding:10px 14px; border-radius:8px; font-size:15px; color:var(--dim); transition:background .2s,color .2s; }
+.sidebar a:hover{ background:var(--surface); color:var(--text); }
+.sidebar a.on{ background:var(--p-soft); color:var(--text); font-weight:500; }
+body.sb-hidden .sidebar{ transform:translateX(-100%); }
+.backdrop{ display:none; }
 
-/* ============================================================
-   CORE-LOG STRIP  (signature element)
-   fixed vertical ruler that changes lithology pattern per section
-   ============================================================ */
-.core-strip{
-  position:fixed;
-  left:0; top:0; bottom:0;
-  width:56px;
-  z-index:40;
-  border-right:1px solid var(--hairline);
-  background-color:var(--basalt-2);
-  transition:background-image .6s ease, border-color .6s ease;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:88px 0 24px;
-}
-.core-strip__depth{
-  writing-mode:vertical-rl;
-  transform:rotate(180deg);
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:.08em;
-  color:var(--limestone-45);
-  margin-top:auto;
-  padding-bottom:6px;
-}
-.core-strip__unit{
-  writing-mode:vertical-rl;
-  transform:rotate(180deg);
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--limestone-45);
-  opacity:.8;
-}
+/* main */
+.main{ margin-left:var(--sb); padding-top:calc(var(--bar) + env(safe-area-inset-top,0px)); transition:margin .28s ease; }
+body.sb-hidden .main{ margin-left:0; }
+.wrap{ max-width:960px; margin:0 auto; padding:0 40px; }
 
-/* lithology backgrounds, swapped via data-section */
-.core-strip[data-section="hero"]{
-  background-image:repeating-linear-gradient(135deg, rgba(192,103,54,.35) 0 2px, transparent 2px 12px);
-  border-color:rgba(192,103,54,.35);
-}
-.core-strip[data-section="tools"]{
-  background-image:radial-gradient(rgba(217,178,60,.4) 1.2px, transparent 1.6px);
-  background-size:11px 11px;
-  border-color:rgba(217,178,60,.35);
-}
-.core-strip[data-section="planetary"]{
-  background-image:radial-gradient(rgba(122,143,166,.55) .9px, transparent 1.2px);
-  background-size:7px 16px;
-  border-color:rgba(122,143,166,.35);
-}
-.core-strip[data-section="about"]{
-  background-image:repeating-linear-gradient(0deg, rgba(92,150,131,.4) 0 1.5px, transparent 1.5px 9px);
-  border-color:rgba(92,150,131,.35);
-}
+.hero{ padding:48px 0 72px; display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
+.hero h1{ font-size:clamp(40px,5.4vw,66px); line-height:1.04; letter-spacing:-.015em; }
+.hero p{ margin:20px 0 30px; font-size:18px; color:var(--dim); max-width:420px; }
+.btn{ display:inline-block; padding:13px 22px; border-radius:8px; font-weight:500; font-size:15px; background:var(--g); color:var(--g-ink); transition:filter .2s,transform .15s; }
+.btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+.art{ position:relative; border-radius:14px; overflow:hidden; background:var(--surface); border:1px solid var(--line); aspect-ratio:1/1.02; }
+.searchwrap{ padding-top:28px; }
+.search{ position:relative; max-width:560px; }
+.search input{ width:100%; height:48px; padding:0 52px 0 44px; background:var(--surface); border:1px solid var(--line-str); border-radius:8px; font-size:14px; color:var(--text); }
+.search input:focus{ border-color:var(--p); outline:none; box-shadow:0 0 0 3px var(--p-soft); }
+.search > svg{ position:absolute; left:14px; top:15px; width:18px; height:18px; fill:none; stroke:var(--faint); stroke-width:2; stroke-linecap:round; pointer-events:none; }
+.search kbd{ position:absolute; right:12px; top:12px; font-family:var(--mono); font-size:11px; color:var(--faint); border:1px solid var(--line-str); border-radius:5px; padding:2px 7px; pointer-events:none; }
+.results{ z-index:30; position:absolute; top:54px; left:0; right:0; background:var(--bg); border:1px solid var(--line-str); border-radius:10px; box-shadow:0 12px 32px rgba(30,26,46,.16); padding:6px; display:none; max-height:60vh; overflow:auto; }
+.results.open{ display:block; }
+.results a{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:9px 12px; border-radius:7px; font-size:14px; color:var(--text); }
+.results a small{ font-family:var(--mono); font-size:11px; color:var(--faint); white-space:nowrap; }
+.results a.sel, .results a:hover{ background:var(--p-soft); }
+.results .none{ padding:12px; font-size:14px; color:var(--dim); }
+@media (max-width:560px){ .bar{ gap:8px; } .logo{ font-size:16px; gap:7px; } .search kbd{ display:none; } .search input{ padding-right:12px; } }
+.art svg{ width:100%; height:100%; display:block; }
+.art path{ fill:none; stroke-width:30; stroke-linecap:butt; }
+.track{ display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.track::-webkit-scrollbar{ display:none; }
+.slide{ position:relative; flex:0 0 100%; height:100%; scroll-snap-align:start; display:block; }
+.slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cap{ position:absolute; left:12px; right:12px; bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 16px; border-radius:10px; background:var(--bg); border:1px solid var(--line-str); transition:border-color .2s; }
+.slide:hover .cap{ border-color:var(--g-text); }
+.cap b{ font-family:var(--display); font-weight:600; font-size:18px; line-height:1.25; }
+.cap span{ font-family:var(--mono); }
+.dots{ position:absolute; top:14px; left:14px; display:flex; gap:6px; align-items:center; padding:7px 9px; border-radius:999px; background:var(--bg); border:1px solid var(--line); }
+.dots button{ width:8px; height:8px; border-radius:50%; border:none; padding:0; background:var(--line-str); cursor:pointer; transition:width .2s,background .2s; }
+.dots button.on{ width:20px; border-radius:4px; background:var(--g-text); }
+.bn{ position:absolute; top:calc(50% - 22px); width:40px; height:40px; border-radius:50%; border:1px solid var(--line-str); background:var(--bg); color:var(--text); font-size:22px; line-height:1; cursor:pointer; display:grid; place-items:center; opacity:0; transition:opacity .2s; }
+.bn.prev{ left:12px; } .bn.next{ right:12px; }
+.art:hover .bn, .bn:focus-visible{ opacity:1; }
+@media (hover:none){ .bn{ display:none; } }
+.art.single .dots, .art.single .bn{ display:none; }
 
-@media (max-width:820px){
-  .core-strip{ width:9px; padding:0; }
-  .core-strip__depth,.core-strip__unit{ display:none; }
-}
+/* index rows */
+.rows{ border-bottom:1px solid var(--line); }
+.row{ display:flex; align-items:baseline; gap:24px; padding:30px 8px; border-top:1px solid var(--line); transition:background .2s,padding .2s; }
+.row .n{ font-family:var(--mono); font-size:12px; color:var(--faint); width:28px; flex-shrink:0; }
+.row h2{ font-size:clamp(28px,3.6vw,42px); flex:1; }
+.row .d{ color:var(--dim); font-size:15px; max-width:260px; }
+.row .a{ font-family:var(--mono); font-size:18px; transition:transform .2s; }
+.row:hover{ padding-left:20px; padding-right:20px; }
+.row:hover .a{ transform:translateX(5px); }
+.row.r1:hover{ background:var(--p-soft); }
+.row.r2:hover{ background:var(--g-soft); }
 
-/* ============================================================
-   HEADER
-   ============================================================ */
-.site-header{
-  position:fixed; top:0; left:56px; right:0; z-index:50;
-  background:rgba(20,18,15,.86);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--hairline);
-}
-@media (max-width:820px){ .site-header{ left:9px; } }
+footer{ padding:36px 0 48px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--faint); }
+footer nav{ display:flex; gap:20px; }
+footer a{ color:var(--dim); }
+footer a:hover{ color:var(--p); }
 
-.site-header__inner{
-  max-width:var(--max);
-  margin:0 auto;
-  padding:0 32px;
-  height:64px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
+@media (max-width:860px){
+  .main{ margin-left:0; }
+  .sidebar{ box-shadow:0 0 40px rgba(0,0,0,.2); }
+  body:not(.sb-open) .sidebar{ transform:translateX(-100%); }
+  body.sb-open .sidebar{ transform:none; }
+  .backdrop{ position:fixed; inset:0; z-index:40; background:rgba(15,12,26,.35); }
+  body.sb-open .backdrop{ display:block; }
+  .wrap{ padding:0 22px; }
+  .hero{ grid-template-columns:1fr; padding:48px 0 48px; gap:36px; }
+  .art{ aspect-ratio:16/10; }
+  .row{ flex-wrap:wrap; gap:6px 16px; padding:24px 4px; }
+  .row .d{ order:4; flex-basis:100%; padding-left:44px; max-width:none; }
 }
-.brand{
-  font-family:var(--display);
-  font-weight:600;
-  font-size:18px;
-  letter-spacing:.01em;
-  text-decoration:none;
-  white-space:nowrap;
-}
-.brand span{ color:var(--rust); }
-
-.nav{ display:flex; align-items:center; gap:28px; }
-.nav a{
-  font-family:var(--mono);
-  font-size:12.5px;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  text-decoration:none;
-  color:var(--limestone-70);
-  transition:color .2s ease;
-}
-.nav a:hover{ color:var(--ochre); }
-
-.depth-readout{
-  font-family:var(--mono);
-  font-size:12px;
-  color:var(--limestone-45);
-  white-space:nowrap;
-  padding-left:20px;
-  border-left:1px solid var(--hairline);
-}
-.depth-readout b{ color:var(--ochre); font-weight:500; }
-
-.nav-toggle{
-  display:none;
-  background:none; border:1px solid var(--hairline-str); border-radius:4px;
-  color:var(--limestone); width:36px; height:36px; cursor:pointer;
-  font-family:var(--mono); font-size:16px;
-}
-@media (max-width:760px){
-  .nav{
-    position:absolute; top:64px; left:0; right:0;
-    background:var(--basalt-2);
-    border-bottom:1px solid var(--hairline);
-    flex-direction:column; align-items:flex-start; gap:0;
-    max-height:0; overflow:hidden; transition:max-height .3s ease;
-  }
-  .nav.open{ max-height:320px; }
-  .nav a{ width:100%; padding:14px 24px; border-bottom:1px solid var(--hairline); }
-  .depth-readout{ display:none; }
-  .nav-toggle{ display:block; }
-}
-
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero{
-  position:relative;
-  margin-left:56px;
-  padding:168px 0 120px;
-  overflow:hidden;
-}
-@media (max-width:820px){ .hero{ margin-left:9px; } }
-
-.hero__strata{
-  position:absolute; inset:0; z-index:0; opacity:.55;
-  animation:driftStrata 26s ease-in-out infinite;
-}
-@keyframes driftStrata{
-  0%,100%{ transform:translateY(0); }
-  50%{ transform:translateY(-14px); }
-}
-@media (prefers-reduced-motion:reduce){ .hero__strata{ animation:none; } }
-
-.hero__content{ position:relative; z-index:1; max-width:760px; }
-.hero h1{
-  font-size:clamp(38px,5.4vw,64px);
-  font-weight:700;
-  line-height:1.06;
-  letter-spacing:-.01em;
-  margin:18px 0 22px;
-}
-.hero h1 em{ font-style:normal; color:var(--rust); }
-.hero p.lede{
-  font-size:18px;
-  color:var(--limestone-70);
-  max-width:560px;
-  margin-bottom:36px;
-}
-.hero__cta{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px; }
-
-.btn{
-  display:inline-flex; align-items:center; gap:8px;
-  font-family:var(--mono); font-size:13px; letter-spacing:.04em;
-  padding:13px 22px; border-radius:5px; text-decoration:none;
-  border:1px solid var(--hairline-str);
-  transition:border-color .2s ease, background .2s ease, transform .15s ease;
-}
-.btn:hover{ transform:translateY(-1px); }
-.btn--primary{ background:var(--rust); border-color:var(--rust); color:var(--basalt); font-weight:500; }
-.btn--primary:hover{ background:#D3763F; }
-.btn--ghost{ color:var(--limestone); }
-.btn--ghost:hover{ border-color:var(--ochre); color:var(--ochre); }
-
-/* rotating geologic-principle ticker */
-.ticker{
-  border-top:1px solid var(--hairline);
-  border-bottom:1px solid var(--hairline);
-  padding:18px 0;
-  max-width:640px;
-  position:relative;
-  min-height:56px;
-}
-.ticker__item{
-  position:absolute; inset:18px 0 auto 0;
-  opacity:0; transform:translateY(6px);
-  transition:opacity .6s ease, transform .6s ease;
-  font-size:14px;
-}
-.ticker__item.is-active{ opacity:1; transform:translateY(0); position:relative; }
-.ticker__item b{
-  font-family:var(--mono); font-size:11px; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--ochre); display:block; margin-bottom:4px;
-}
-.ticker__item span{ color:var(--limestone-70); }
-
-/* ============================================================
-   SECTION SCAFFOLDING
-   ============================================================ */
-.section{
-  margin-left:56px;
-  padding:88px 0;
-  border-top:1px solid var(--hairline);
-  position:relative;
-}
-@media (max-width:820px){ .section{ margin-left:9px; } }
-
-.section__head{
-  display:flex; justify-content:space-between; align-items:flex-end;
-  gap:24px; margin-bottom:48px; flex-wrap:wrap;
-}
-.section__head h2{ font-size:clamp(28px,3.4vw,40px); margin-top:8px; }
-.section__range{ font-family:var(--mono); font-size:13px; color:var(--limestone-45); text-align:right; }
-
-/* ============================================================
-   TOOLBOX
-   ============================================================ */
-.discipline{ margin-bottom:56px; }
-.discipline:last-child{ margin-bottom:0; }
-.discipline__head{
-  display:flex; align-items:baseline; gap:14px; margin-bottom:20px;
-  padding-bottom:10px; border-bottom:1px solid var(--hairline);
-}
-.discipline__head h3{ font-size:21px; font-weight:600; }
-.discipline__count{ font-family:var(--mono); font-size:12px; color:var(--limestone-45); }
-
-.card-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
-  gap:14px;
-}
-.tool-card{
-  display:flex; flex-direction:column; gap:10px;
-  background:var(--basalt-2);
-  border:1px solid var(--hairline);
-  border-radius:7px;
-  padding:20px;
-  text-decoration:none;
-  color:var(--limestone);
-  transition:border-color .2s ease, transform .15s ease, background .2s ease;
-}
-.tool-card:hover{
-  border-color:var(--accent, var(--ochre));
-  transform:translateY(-3px);
-  background:var(--basalt-3);
-}
-.tool-card__name{ font-family:var(--display); font-weight:600; font-size:17px; }
-.tool-card__desc{ font-size:13.5px; color:var(--limestone-70); line-height:1.5; }
-.tool-card__tag{
-  margin-top:auto; align-self:flex-start;
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase;
-  color:var(--basalt); background:var(--accent, var(--ochre));
-  padding:4px 8px; border-radius:3px;
-}
-
-.discipline[data-a="rust"] .tool-card{ --accent:var(--rust); }
-.discipline[data-a="ochre"] .tool-card{ --accent:var(--ochre); }
-.discipline[data-a="malachite"] .tool-card{ --accent:var(--malachite); }
-.discipline[data-a="slate"] .tool-card{ --accent:var(--slate); }
-
-/* ============================================================
-   PLANETARY
-   ============================================================ */
-.dial{
-  display:flex; gap:12px; flex-wrap:wrap;
-  padding:24px; background:var(--basalt-2);
-  border:1px solid var(--hairline); border-radius:8px;
-  margin-bottom:22px;
-}
-.dial__btn{
-  display:flex; flex-direction:column; align-items:center; gap:8px;
-  background:none; border:none; cursor:pointer; padding:8px;
-  border-radius:6px; color:var(--limestone-70);
-  transition:background .2s ease, color .2s ease;
-}
-.dial__btn:hover{ background:rgba(237,230,214,.05); color:var(--limestone); }
-.dial__btn.is-active{ background:rgba(237,230,214,.08); color:var(--limestone); }
-.dial__sphere{ width:34px; height:34px; border-radius:50%; }
-.dial__label{ font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; }
-
-.planet-panel{
-  background:var(--basalt-2); border:1px solid var(--hairline); border-radius:8px;
-  padding:32px; display:grid; grid-template-columns:1fr 1fr; gap:32px;
-}
-@media (max-width:700px){ .planet-panel{ grid-template-columns:1fr; } }
-.planet-panel h3{ font-size:26px; margin-bottom:6px; }
-.planet-panel__tag{ font-family:var(--mono); font-size:12px; color:var(--limestone-45); margin-bottom:16px; display:block; }
-.planet-panel__fact{ font-size:14.5px; color:var(--limestone-70); margin-bottom:10px; }
-.moon-chip-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-.moon-chip{
-  font-family:var(--mono); font-size:11.5px; padding:7px 11px; border-radius:5px;
-  background:rgba(237,230,214,.05); border:1px solid var(--hairline);
-}
-.moon-chip b{ color:var(--ochre); font-weight:500; }
-
-.hydrogen-card{
-  margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:20px;
-  flex-wrap:wrap; padding:24px 28px; border-radius:8px;
-  background:linear-gradient(135deg, rgba(122,143,166,.14), rgba(20,18,15,0));
-  border:1px solid var(--hairline);
-}
-.hydrogen-card h4{ font-size:18px; margin-bottom:6px; }
-.hydrogen-card p{ font-size:13.5px; color:var(--limestone-70); max-width:480px; }
-
-/* ============================================================
-   ABOUT TEASER
-   ============================================================ */
-.about-teaser{
-  display:grid; grid-template-columns:auto 1fr; gap:40px; align-items:center;
-}
-@media (max-width:700px){ .about-teaser{ grid-template-columns:1fr; } }
-.about-teaser__photo{
-  width:132px; height:132px; border-radius:50%;
-  background:var(--basalt-3); border:1px solid var(--hairline-str);
-  background-image:url('1000031502 (1).jpg'); background-size:cover; background-position:center;
-}
-.about-teaser p{ color:var(--limestone-70); max-width:560px; margin-bottom:20px; }
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-.site-footer{
-  margin-left:56px;
-  border-top:1px solid var(--hairline);
-  padding:48px 0 64px;
-}
-@media (max-width:820px){ .site-footer{ margin-left:9px; } }
-.site-footer__inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; }
-.site-footer a{ text-decoration:none; }
-.footer-links{ display:flex; gap:20px; flex-wrap:wrap; }
-.footer-links a{ font-family:var(--mono); font-size:12.5px; color:var(--limestone-70); }
-.footer-links a:hover{ color:var(--ochre); }
-.footer-note{ font-family:var(--mono); font-size:11.5px; color:var(--limestone-45); }
-
-/* fade-in on scroll */
-.reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
-.reveal.is-visible{ opacity:1; transform:translateY(0); }
-@media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; } html{ scroll-behavior:auto; } }
 </style>
 </head>
-<body>
+<body class="sb-hidden">
 
-<!-- CORE-LOG STRIP -->
-<div class="core-strip" id="coreStrip" data-section="hero">
-  <span class="core-strip__unit">CORE LOG</span>
-  <span class="core-strip__depth" id="depthLabelStrip">0.0 M</span>
-</div>
-
-<!-- HEADER -->
-<header class="site-header">
-  <div class="site-header__inner">
-    <a href="#top" class="brand">EAFTADA<span>.COM</span></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">≡</button>
-    <nav class="nav" id="mainNav">
-      <a href="#tools">Geo Tools</a>
-      <a href="#planetary">Planetary</a>
-      <a href="/about/">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="depth-readout">DEPTH <b id="depthLabelHeader">0.0 m</b></div>
-  </div>
+<header class="bar">
+  <button class="icon-btn" id="menuBtn" aria-label="Toggle sidebar" aria-expanded="false"><span class="burger"><i></i><i></i><i></i></span></button>
+  <a href="#top" class="logo"><img class="mark" id="logoImg" src="/favicon.png" alt="" width="26" height="26"><span>EAFTADA<i>.COM</i></span></a>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <svg class="hero__strata" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,500 L0,380 Q300,340 600,375 T1200,360 L1200,500 Z" fill="#221E17"/>
-    <path d="M0,500 L0,430 Q350,400 700,425 T1200,410 L1200,500 Z" fill="#2A2419"/>
-    <path d="M0,500 L0,470 Q400,450 800,468 T1200,460 L1200,500 Z" fill="#7A4224" opacity="0.5"/>
-    <line x1="120" y1="330" x2="380" y2="500" stroke="#5C9683" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.4"/>
-  </svg>
+<div class="backdrop" id="backdrop"></div>
+<aside class="sidebar" id="sidebar">
+  <a href="#top" class="on">Home</a>
+  <a href="/geotools/">Geotools</a>
+  <a href="/rsas-lab/">RSAS Lab</a>
+  <a href="/about/">About</a>
+  <a href="#contact">Contact</a>
+  <button class="theme-row" id="themeBtn" aria-label="Switch to dark mode">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <span id="themeLabel">Light mode</span>
+  </button>
+</aside>
 
-  <div class="wrap hero__content">
-    <span class="eyebrow">Geoscience · Geospatial Tools · Planetary Science</span>
-    <h1>Read the rock.<br><em>Run</em> the numbers.</h1>
-    <p class="lede">Free, in-browser tools for structural geology, mineralogy, geochemistry, hydrology, optical mineralogy and so on — built by a geology student, for students and researchers .</p>
-    <div class="hero__cta">
-      <a href="/geotools/" class="btn btn--primary">Open the toolbox →</a>
-      <a href="/about/" class="btn btn--ghost">About the author</a>
-    </div>
-
-    <div class="ticker" id="ticker" role="note" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- TOOLBOX -->
-<section class="section" id="tools">
+<div class="main" id="top">
   <div class="wrap">
-    <div class="section__head reveal">
+    <div class="searchwrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search tools and research" autocomplete="off" aria-label="Search tools and research"><kbd>/</kbd>
+        <div class="results" id="results"></div>
+      </div>
+    </div>
+    <section class="hero">
       <div>
-        <span class="eyebrow">Section 02 — The Toolbox</span>
-        <h2>Geological Tools</h2>
+        <h1>Geoscience tools and open research.</h1>
+        <p>Free tools that run in your browser. Research data, code and figures, published.</p>
+        <a href="/geotools/" class="btn">Open Geotools</a>
       </div>
-      <div class="section__range">0 – 30 M<br>structural · mineral · fluid</div>
+      <div class="art">
+        <svg aria-hidden="true" viewBox="0 0 400 408" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(0,-40)">
+            <path d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--p-soft)"/>
+            <path transform="translate(0,30)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--p-mid)"/>
+            <path transform="translate(0,60)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--g-soft)"/>
+            <path transform="translate(0,90)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--g-mid)"/>
+            <path transform="translate(0,120)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--p-soft)"/>
+            <path transform="translate(0,150)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--p-mid)"/>
+            <path transform="translate(0,180)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--g-soft)"/>
+            <path transform="translate(0,210)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--g-mid)"/>
+            <path transform="translate(0,240)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--p-soft)"/>
+            <path transform="translate(0,270)" d="M-40,170 C60,70 150,70 220,170 S360,270 450,170" style="stroke:var(--p-mid)"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div class="rows">
+      <a class="row r1" href="/geotools/"><span class="n">01</span><h2>Geotools</h2><span class="d">Calculators and plotters for geology.</span><span class="a">→</span></a>
+      <a class="row r2" href="/rsas-lab/"><span class="n">02</span><h2>RSAS Lab</h2><span class="d">Research data, code and figures.</span><span class="a">→</span></a>
     </div>
 
-    <div class="discipline reveal" data-a="rust">
-      <div class="discipline__head">
-        <h3>Structural Geology</h3>
-        <span class="discipline__count">3 tools</span>
-      </div>
-      <div class="card-grid">
-        <a class="tool-card" href="/geotools/structural/stereonet/">
-          <span class="tool-card__name">Stereonet Plotter</span>
-          <span class="tool-card__desc">Plot strike/dip as poles and great circles on an equal-area stereonet.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-        <a class="tool-card" href="/geotools/structural/apparent-dip/">
-          <span class="tool-card__name">Apparent ↔ True Dip</span>
-          <span class="tool-card__desc">Convert between apparent dip on a section and true dip of a plane.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-        <a class="tool-card" href="/geotools/structural/fold-vergence/">
-          <span class="tool-card__name">Fold Vergence Identifier</span>
-          <span class="tool-card__desc">Determine vergence direction from bedding and axial-plane orientation.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="discipline reveal" data-a="ochre">
-      <div class="discipline__head">
-        <h3>Mineralogy</h3>
-        <span class="discipline__count">2 tools</span>
-      </div>
-      <div class="card-grid">
-        <a class="tool-card" href="/geotools/mineralogy/mohs-scale/">
-          <span class="tool-card__name">Mohs Hardness Explorer</span>
-          <span class="tool-card__desc">Interactive scratch-test scale from talc to diamond, with reference minerals.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-        <a class="tool-card" href="/geotools/mineralogy/crystal-system/">
-          <span class="tool-card__name">Crystal System Identifier</span>
-          <span class="tool-card__desc">Step through symmetry to identify one of the seven crystal systems.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="discipline reveal" data-a="ochre">
-      <div class="discipline__head">
-        <h3>Geochemistry</h3>
-        <span class="discipline__count">3 tools</span>
-      </div>
-      <div class="card-grid">
-        <a class="tool-card" href="/geotools/geochemistry/qfl_ternary/">
-          <span class="tool-card__name">QFL Ternary Diagram</span>
-          <span class="tool-card__desc">Classify sandstones by quartz–feldspar–lithic composition.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-        <a class="tool-card" href="/geotools/geochemistry/harker/">
-          <span class="tool-card__name">Harker Diagram Plotter</span>
-          <span class="tool-card__desc">Plot major-oxide variation diagrams against SiO₂ for a rock suite.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-        <a class="tool-card" href="/geotools/geochemistry/cipw-norm/">
-          <span class="tool-card__name">CIPW Norm Calculator</span>
-          <span class="tool-card__desc">Convert whole-rock oxide analyses into normative mineralogy.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="discipline reveal" data-a="malachite">
-      <div class="discipline__head">
-        <h3>Hydrology</h3>
-        <span class="discipline__count">2 tools</span>
-      </div>
-      <div class="card-grid">
-        <a class="tool-card" href="/geotools/hydrology/piper/">
-          <span class="tool-card__name">Piper Diagram Generator</span>
-          <span class="tool-card__desc">Classify groundwater facies from major-ion chemistry.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-        <a class="tool-card" href="/geotools/hydrology/gwqi/">
-          <span class="tool-card__name">Groundwater Quality Index</span>
-          <span class="tool-card__desc">Compute a weighted GWQI from standard water-quality parameters.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="discipline reveal" data-a="slate">
-      <div class="discipline__head">
-        <h3>Optical Mineralogy</h3>
-        <span class="discipline__count">2 tools</span>
-      </div>
-      <div class="card-grid">
-        <a class="tool-card" href="/geotools/optical-mineralogy/michel-levy/">
-          <span class="tool-card__name">Michel-Lévy Interference Chart</span>
-          <span class="tool-card__desc">Read birefringence and thickness off the classic interference-colour chart.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-        <a class="tool-card" href="/geotools/optical-mineralogy/birefringence/">
-          <span class="tool-card__name">Birefringence Calculator</span>
-          <span class="tool-card__desc">Compute Δ from indicated refractive indices, or solve for the missing value.</span>
-          <span class="tool-card__tag">In-browser Python</span>
-        </a>
-      </div>
-    </div>
-
+    <footer id="contact">
+      <span>© Eaftada, Barishal</span>
+      <nav>
+        <a href="/about/">About</a>
+        <a href="mailto:e.tasin02@gmail.com">Email</a>
+        <a href="https://github.com/Etasin16" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </footer>
   </div>
-</section>
-
-<!-- PLANETARY SCIENCE -->
-<section class="section" id="planetary">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <div>
-        <span class="eyebrow">Section 03 — Beyond the Outcrop</span>
-        <h2>Planetary Science &amp; Astronomy</h2>
-      </div>
-      <div class="section__range">30 – 48 M<br>planets · moons · radio astronomy</div>
-    </div>
-
-    <div class="reveal">
-      <div class="dial" id="dial" role="tablist" aria-label="Select a planet"></div>
-      <div class="planet-panel" id="planetPanel"></div>
-    </div>
-
-    <div class="hydrogen-card reveal">
-      <div>
-        <h4>21 cm Hydrogen Line — built, not just studied</h4>
-        <p>A self-built radio telescope used to detect the Milky Way's neutral hydrogen emission — from antenna to spectrum. Full write-up and data coming soon.</p>
-      </div>
-      <a href="/astronomy/hydrogen-line/" class="btn btn--ghost">Read the build →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT TEASER -->
-<section class="section" id="about-teaser">
-  <div class="wrap about-teaser reveal">
-    <div class="about-teaser__photo" role="img" aria-label="Portrait of Eaftada Tasin Eafti"></div>
-    <div>
-      <span class="eyebrow">Section 04 — Bedrock</span>
-      <h2 style="margin:8px 0 14px; font-size:28px;">About the author</h2>
-      <p>Geology &amp; Mining student at the University of Barishal, acknowledged in two ScienceDirect-indexed papers for geospatial figure work, and builder of the tools on this site. Full research, projects, and outreach record on the about page.</p>
-      <a href="/about/" class="btn btn--primary">View full profile →</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="site-footer" id="contact">
-  <div class="wrap site-footer__inner">
-    <span class="footer-note">Eaftada.com — Barishal, Bangladesh<br>Tools run client-side via Pyodide. No server, no tracking.</span>
-    <div class="footer-links">
-      <a href="mailto:e.tasin02@gmail.com">e.tasin02@gmail.com</a>
-      <a href="https://www.linkedin.com/in/eaftada-tasin-eafti-566ba528b/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/Etasin16" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
+</div>
 
 <script>
-/* ---------- Mobile nav toggle ---------- */
-document.getElementById('navToggle').addEventListener('click', () => {
-  document.getElementById('mainNav').classList.toggle('open');
-});
+(function(){
+  var root = document.documentElement, body = document.body;
+  var mobile = window.matchMedia('(max-width:860px)');
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
-/* ---------- Depth readout on scroll ---------- */
-const depthHeader = document.getElementById('depthLabelHeader');
-const depthStrip  = document.getElementById('depthLabelStrip');
-const MAX_DEPTH = 48; // metres, purely narrative
-function updateDepth(){
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const frac = scrollable > 0 ? window.scrollY / scrollable : 0;
-  const depth = (frac * MAX_DEPTH).toFixed(1);
-  depthHeader.textContent = depth + ' m';
-  depthStrip.textContent = depth + ' M';
-}
-window.addEventListener('scroll', updateDepth, { passive:true });
-updateDepth();
+  /* banner: slides will come from the Supabase table "banners" (image_url, text, href, alt, sort, active) */
+  var SLIDES = [
+    {kind:'strata', text:'Try CIA for alluvial sedimentology', href:'/geotools/geochemistry/cia/', alt:'CIA model'},
+    {kind:'dots', text:'Join our Discord community', href:'https://discord.gg/your-invite', alt:'Community'},
+    {kind:'layers', text:'RSAS Lab: ST deformation research', href:'/rsas-lab/st-deform-research/', alt:'Research study'}
+  ];
+  var art = document.querySelector('.art'), strata = art.innerHTML;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function bEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function placeholder(k){
+    var h = '<svg viewBox="0 0 400 408" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+    if (k === 'dots') return h + '<rect width="400" height="408" style="fill:var(--g-soft)"/><g style="fill:var(--p-mid)"><circle cx="110" cy="120" r="52"/><circle cx="290" cy="210" r="64"/><circle cx="160" cy="290" r="38"/></g><g style="fill:var(--g-mid)"><circle cx="270" cy="90" r="34"/><circle cx="90" cy="230" r="30"/><circle cx="320" cy="320" r="26"/></g></svg>';
+    if (k === 'layers') return h + '<rect width="400" height="408" style="fill:var(--p-soft)"/><g transform="rotate(-14 200 204)"><rect x="-60" y="60" width="520" height="56" style="fill:var(--p-mid)"/><rect x="-60" y="116" width="520" height="56" style="fill:var(--g-soft)"/><rect x="-60" y="172" width="520" height="56" style="fill:var(--g-mid)"/><rect x="-60" y="228" width="520" height="56" style="fill:var(--p-mid)"/><rect x="-60" y="284" width="520" height="56" style="fill:var(--g-soft)"/></g></svg>';
+    return strata;
+  }
+  function buildBanner(){
+    if (!SLIDES.length) return;
+    var html = '<div class="track" id="track" tabindex="0" aria-label="Featured">';
+    SLIDES.forEach(function(s, i){
+      var ext = /^https?:/.test(s.href) && s.href.indexOf(location.origin) !== 0;
+      html += '<a class="slide" href="' + bEsc(s.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' aria-label="' + bEsc(s.alt || s.text) + '">'
+        + (s.img ? '<img src="' + bEsc(s.img) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '">' : placeholder(s.kind))
+        + '<span class="cap"><b>' + bEsc(s.text) + '</b><span>→</span></span></a>';
+    });
+    html += '</div><div class="dots" id="dots">' + SLIDES.map(function(_, i){ return '<button type="button" aria-label="Go to slide ' + (i + 1) + '"></button>'; }).join('') + '</div>'
+      + '<button class="bn prev" type="button" aria-label="Previous slide">‹</button><button class="bn next" type="button" aria-label="Next slide">›</button>';
+    art.innerHTML = html;
+    art.classList.toggle('single', SLIDES.length < 2);
+    var track = document.getElementById('track'), dots = [].slice.call(art.querySelectorAll('#dots button')), bi = 0, timer;
+    function go(i){ bi = (i + SLIDES.length) % SLIDES.length; track.scrollTo({left: track.clientWidth * bi, behavior: reduced ? 'auto' : 'smooth'}); }
+    function bmark(){ bi = Math.round(track.scrollLeft / track.clientWidth); dots.forEach(function(d, i){ d.classList.toggle('on', i === bi); }); }
+    function stop(){ clearInterval(timer); }
+    function play(){ stop(); if (reduced || SLIDES.length < 2) return; timer = setInterval(function(){ go(bi + 1); }, 6000); }
+    track.addEventListener('scroll', bmark, {passive:true}); bmark();
+    dots.forEach(function(d, i){ d.addEventListener('click', function(){ go(i); }); });
+    art.querySelector('.bn.prev').addEventListener('click', function(){ go(bi - 1); });
+    art.querySelector('.bn.next').addEventListener('click', function(){ go(bi + 1); });
+    track.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft') go(bi - 1); if (e.key === 'ArrowRight') go(bi + 1); });
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function(ev){ art.addEventListener(ev, stop, {passive:true}); });
+    ['mouseleave', 'focusout', 'touchend'].forEach(function(ev){ art.addEventListener(ev, play, {passive:true}); });
+    play();
+  }
+  buildBanner();
 
-/* ---------- Core-strip lithology per section ---------- */
-const strip = document.getElementById('coreStrip');
-const sections = [
-  { id:'top', name:'hero' },
-  { id:'tools', name:'tools' },
-  { id:'planetary', name:'planetary' },
-  { id:'about-teaser', name:'about' },
-];
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting){
-      const match = sections.find(s => s.id === e.target.id);
-      if (match) strip.dataset.section = match.name;
-    }
+  /* search */
+  var IDX = [
+    ['Stereonet Plotter','Structural','/geotools/structural/stereonet/'],
+    ['Apparent ↔ True Dip','Structural','/geotools/structural/apparent-dip/'],
+    ['Fold Vergence Identifier','Structural','/geotools/structural/fold-vergence/'],
+    ['Mohs Hardness Explorer','Mineralogy','/geotools/mineralogy/mohs-scale/'],
+    ['Crystal System Identifier','Mineralogy','/geotools/mineralogy/crystal-system/'],
+    ['QFL Ternary Diagram','Geochemistry','/geotools/geochemistry/qfl_ternary/'],
+    ['Harker Diagram Plotter','Geochemistry','/geotools/geochemistry/harker/'],
+    ['CIPW Norm Calculator','Geochemistry','/geotools/geochemistry/cipw-norm/'],
+    ['ST Deformation Research','RSAS Lab','/rsas-lab/st-deform-research/'],
+    ['Tri-River Factor','RSAS Lab','/rsas-lab/tri-river-factor/'],
+    ['All Geotools','Page','/geotools/'],
+    ['RSAS Lab','Page','/rsas-lab/'],
+    ['About','Page','/about/']
+  ];
+  var sq = document.getElementById('q'), sres = document.getElementById('results'), cur = [], sel = 0;
+  function mark(){ Array.prototype.forEach.call(sres.querySelectorAll('a'), function(a,i){ a.classList.toggle('sel', i === sel); }); }
+  function draw(){
+    var s = sq.value.trim().toLowerCase();
+    if (!s){ sres.classList.remove('open'); cur = []; return; }
+    cur = IDX.filter(function(r){ return (r[0] + ' ' + r[1]).toLowerCase().indexOf(s) > -1; }).slice(0, 8);
+    sel = 0;
+    sres.innerHTML = cur.length ? cur.map(function(r){ return '<a href="' + r[2] + '"><span>' + r[0] + '</span><small>' + r[1] + '</small></a>'; }).join('') : '<div class="none">No results</div>';
+    sres.classList.add('open'); mark();
+  }
+  sq.addEventListener('input', draw);
+  sq.addEventListener('focus', draw);
+  sq.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' && cur.length){ e.preventDefault(); sel = (sel + 1) % cur.length; mark(); }
+    else if (e.key === 'ArrowUp' && cur.length){ e.preventDefault(); sel = (sel - 1 + cur.length) % cur.length; mark(); }
+    else if (e.key === 'Enter' && cur[sel]){ window.location.href = cur[sel][2]; }
+    else if (e.key === 'Escape'){ sres.classList.remove('open'); sq.blur(); }
   });
-}, { threshold:0.35 });
-sections.forEach(s => {
-  const el = document.getElementById(s.id);
-  if (el) observer.observe(el);
-});
-
-/* ---------- Reveal-on-scroll ---------- */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting){ e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+  document.addEventListener('keydown', function(e){
+    var t = document.activeElement && document.activeElement.tagName;
+    if (e.key === '/' && t !== 'INPUT' && t !== 'TEXTAREA'){ e.preventDefault(); sq.focus(); }
   });
-}, { threshold:0.12 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  document.addEventListener('click', function(e){ if (!e.target.closest('.search')) sres.classList.remove('open'); });
 
-/* ---------- Geologic-principle ticker ---------- */
-const principles = [
-  { law:'Law of Superposition', text:'In an undisturbed sequence, the oldest layer lies at the bottom.' },
-  { law:'Original Horizontality', text:'Sediments are deposited in horizontal, or near-horizontal, layers under gravity.' },
-  { law:'Cross-Cutting Relationships', text:'A fault or intrusion is younger than any rock it cuts through.' },
-  { law:'Faunal Succession', text:'Fossil assemblages succeed one another in a predictable, chronological order.' },
-  { law:'Uniformitarianism', text:'The processes shaping Earth today are the same ones that shaped it in the past.' },
-];
-const tickerEl = document.getElementById('ticker');
-let tIndex = 0;
-function renderTicker(){
-  const p = principles[tIndex];
-  const item = document.createElement('div');
-  item.className = 'ticker__item';
-  item.innerHTML = `<b>${p.law}</b><span>${p.text}</span>`;
-  tickerEl.querySelectorAll('.ticker__item').forEach(el => el.remove());
-  tickerEl.appendChild(item);
-  requestAnimationFrame(() => item.classList.add('is-active'));
-  tIndex = (tIndex + 1) % principles.length;
-}
-renderTicker();
-setInterval(renderTicker, 4800);
+  /* logo: use /favicon.png, fall back to inline mark if it fails */
+  var li = document.getElementById('logoImg');
+  function logoFail(){ li.style.display = 'none'; }
+  li.addEventListener('error', logoFail);
+  if (li.complete && li.naturalWidth === 0) logoFail();
 
-/* ---------- Planetary dial ---------- */
-const planets = [
-  { name:'Mercury', color:'#9C9186', fact1:'A day on Mercury (sunrise to sunrise) lasts 176 Earth days — longer than its year.', fact2:'Its surface holds permanently shadowed craters cold enough to trap water ice, despite being the closest planet to the Sun.', moons:[] },
-  { name:'Venus', color:'#D9B27C', fact1:'Venus rotates backwards and so slowly that its day is longer than its year.', fact2:'Surface pressure is 92x Earth\'s — equivalent to standing 900 m underwater.', moons:[] },
-  { name:'Earth', color:'#4C7A9C', fact1:'The only known body with active plate tectonics recycling its crust over geologic time.', fact2:'71% ocean-covered, which is why early astronauts called it "the blue marble."', moons:[{n:'Moon', f:'Stabilises Earth\'s axial tilt, which keeps our seasons predictable.'}] },
-  { name:'Mars', color:'#B25C3D', fact1:'Home to Olympus Mons, the tallest volcano in the solar system at nearly 22 km.', fact2:'Dust storms can occasionally engulf the entire planet for weeks.', moons:[{n:'Phobos', f:'Orbits so close and fast it will likely break apart into a ring within ~50 million years.'}] },
-  { name:'Jupiter', color:'#C9A27A', fact1:'The Great Red Spot is a storm wider than Earth that has raged for centuries.', fact2:'Jupiter radiates more heat than it receives from the Sun, left over from its formation.', moons:[{n:'Io', f:'The most volcanically active body in the solar system, driven by Jupiter\'s tidal flexing.'},{n:'Europa', f:'A liquid water ocean beneath its ice shell — one of the best bets for extraterrestrial life.'}] },
-  { name:'Saturn', color:'#D9C48A', fact1:'Its rings are made almost entirely of ice, most no bigger than a house.', fact2:'Saturn is less dense than water — it would float, in principle, in a large enough ocean.', moons:[{n:'Titan', f:'Has rivers, lakes, and rain — but made of liquid methane and ethane, not water.'},{n:'Enceladus', f:'Geysers at its south pole spray water-ice from a subsurface ocean into space.'}] },
-  { name:'Uranus', color:'#8FC4C9', fact1:'Rotates on its side, at roughly 98°, likely from an ancient collision.', fact2:'Its blue-green colour comes from methane absorbing red light in the atmosphere.', moons:[{n:'Miranda', f:'Has a 20 km-high cliff, one of the tallest known escarpments in the solar system.'}] },
-  { name:'Neptune', color:'#5C7AC9', fact1:'Has the fastest winds recorded in the solar system, exceeding 2,100 km/h.', fact2:'Takes 165 Earth years to orbit the Sun — it has completed just one orbit since its 1846 discovery.', moons:[{n:'Triton', f:'Orbits backwards relative to Neptune\'s rotation, suggesting it\'s a captured Kuiper Belt object.'}] },
-];
+  /* theme: light by default, manual choice remembered */
+  var tbtn = document.getElementById('themeBtn');
+  function applyTheme(t){
+    root.dataset.theme = t;
+    tbtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    document.getElementById('themeLabel').textContent = t === 'dark' ? 'Dark mode' : 'Light mode';
+  }
+  applyTheme(get('theme') === 'dark' ? 'dark' : 'light');
+  tbtn.addEventListener('click', function(){
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next); set('theme', next);
+  });
 
-const dial = document.getElementById('dial');
-const panel = document.getElementById('planetPanel');
-
-planets.forEach((p, i) => {
-  const btn = document.createElement('button');
-  btn.className = 'dial__btn' + (i === 3 ? ' is-active' : '');
-  btn.setAttribute('role','tab');
-  btn.innerHTML = `<span class="dial__sphere" style="background:${p.color}"></span><span class="dial__label">${p.name}</span>`;
-  btn.addEventListener('click', () => selectPlanet(i));
-  dial.appendChild(btn);
-});
-
-function selectPlanet(i){
-  const p = planets[i];
-  dial.querySelectorAll('.dial__btn').forEach((b, idx) => b.classList.toggle('is-active', idx === i));
-  const moonsHtml = p.moons.length
-    ? `<div class="moon-chip-list">${p.moons.map(m => `<span class="moon-chip"><b>${m.n}:</b> ${m.f}</span>`).join('')}</div>`
-    : `<div class="moon-chip-list"><span class="moon-chip">No major moons</span></div>`;
-  panel.innerHTML = `
-    <div>
-      <h3>${p.name}</h3>
-      <span class="planet-panel__tag">Planet ${i+1} of 8</span>
-      <p class="planet-panel__fact">${p.fact1}</p>
-      <p class="planet-panel__fact">${p.fact2}</p>
-    </div>
-    <div>
-      <span class="eyebrow">Notable moons</span>
-      ${moonsHtml}
-    </div>
-  `;
-}
-selectPlanet(3); // Earth default
+  /* sidebar: open on desktop unless hidden before; closed on mobile */
+  var menu = document.getElementById('menuBtn');
+  function isOpen(){ return mobile.matches ? body.classList.contains('sb-open') : !body.classList.contains('sb-hidden'); }
+  function sync(){ menu.setAttribute('aria-expanded', String(isOpen())); }
+  function setOpen(open){
+    if (mobile.matches){ body.classList.toggle('sb-open', open); }
+    else { body.classList.toggle('sb-hidden', !open); set('sb', open ? 'shown' : 'hidden'); }
+    sync();
+  }
+  if (!mobile.matches && get('sb') !== 'hidden') body.classList.remove('sb-hidden');
+  sync();
+  menu.addEventListener('click', function(){ setOpen(!isOpen()); });
+  document.getElementById('backdrop').addEventListener('click', function(){ setOpen(false); });
+  document.querySelectorAll('.sidebar a').forEach(function(a){
+    a.addEventListener('click', function(){ if (mobile.matches) setOpen(false); });
+  });
+  mobile.addEventListener && mobile.addEventListener('change', function(){
+    body.classList.remove('sb-open');
+    if (mobile.matches) body.classList.add('sb-hidden'); else body.classList.toggle('sb-hidden', get('sb') === 'hidden');
+    sync();
+  });
+})();
 </script>
 </body>
 </html>
