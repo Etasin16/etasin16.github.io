@@ -1,411 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6417620135310519" crossorigin="anonymous"></script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Eaftada Tasin Eafti — Geology & Mining student, geospatial tools builder, and radio astronomy hobbyist." />
-<link rel="icon" type="image/png" href="favicon.png" />
-<title>Eaftada Tasin Eafti — Geology, Geospatial Tools & Radio Astronomy</title>
+<script>
+(function(){var d=document.documentElement,w=innerWidth>=860;d.classList.add('js');try{d.dataset.theme=localStorage.theme==='dark'?'dark':'light';if(w&&localStorage.sb!=='0')d.classList.add('sb-open');}catch(e){d.dataset.theme='light';if(w)d.classList.add('sb-open');}})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About — Eaftada Tasin Eafti</title>
+<meta name="description" content="Eaftada Tasin Eafti — founder of Eaftada.com and Geology and Mining student at the University of Barishal. Geospatial analysis, hydrogeology, geodynamic modelling, and open geoscience tools.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#ece4d4;
-    --surface:#f8f4ea;
-    --ink:#2a2417;
-    --ink-soft:#5a5240;
-    --line:#d9cfb8;
-    --oxide:#a1481e;
-    --oxide-soft:#c98a5c;
-    --verdigris:#3f6b57;
-    --verdigris-soft:#8fada0;
-    --clay:#8a6a3d;
-    --slate-blue:#4a6483;
-    --plum:#7a4d63;
-    --muted:#9a8f74;
-  }
+:root{
+  --bg:#FCFBFF; --surface:#F4F1FC; --card:#FFFFFF; --text:#1E1A2E; --dim:#5A5474; --faint:#8A84A2;
+  --line:#E2DDF2; --line-str:#CFC8E8; --p:#6C58C2; --p-soft:#E7E1FA; --p-mid:#C0B4F0;
+  --g:#5CCB8B; --g-ink:#062414; --g-text:#23764A; --g-soft:#CDEFD9; --g-mid:#8FDCAB;
+  --shadow:0 1px 2px rgba(30,26,46,.05),0 8px 24px -12px rgba(30,26,46,.14);
+  --display:'Zilla Slab',Georgia,serif; --body:'Public Sans',-apple-system,sans-serif; --mono:'IBM Plex Mono','Courier New',monospace;
+  --bar:56px; --sb:232px; --inset:env(safe-area-inset-top,0px);
+}
+:root[data-theme="dark"]{
+  --bg:#0F0C1A; --surface:#171326; --card:#1B1630; --text:#EEEAFB; --dim:rgba(238,234,251,.72); --faint:rgba(238,234,251,.45);
+  --line:rgba(190,170,255,.14); --line-str:rgba(190,170,255,.28); --p:#B49CFF; --p-soft:#241C42; --p-mid:#3A2E66;
+  --g:#34D399; --g-ink:#04210F; --g-text:#5BE3AE; --g-soft:#10302B; --g-mid:#1E6B4E;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--bar) + var(--inset) + 70px); }
+body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+h1,h2,h3{ font-family:var(--display); margin:0; font-weight:600; }
+p{ margin:0; }
+a{ color:var(--p); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+:focus-visible{ outline:2px solid var(--p); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; } .js .rv{ opacity:1 !important; transform:none !important; } }
 
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+/* shell */
+.topbar{ position:fixed; top:0; left:0; right:0; z-index:40; height:calc(var(--bar) + var(--inset)); padding:var(--inset) 16px 0; display:flex; align-items:center; gap:14px; background:var(--bg); border-bottom:1px solid var(--line); }
+.menu-btn{ width:40px; height:40px; border:1px solid var(--line-str); border-radius:8px; background:none; color:var(--text); cursor:pointer; display:grid; place-items:center; }
+.menu-btn:hover{ border-color:var(--p); }
+.menu-btn svg{ width:18px; height:18px; }
+.logo{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:18px; color:var(--text); }
+.logo:hover{ text-decoration:none; }
+.logo img{ width:26px; height:26px; }
+.logo i{ font-style:normal; color:var(--g-text); }
+.sidebar{ position:fixed; top:calc(var(--bar) + var(--inset)); bottom:0; left:0; width:var(--sb); z-index:35; background:var(--bg); border-right:1px solid var(--line); padding:20px 14px; display:flex; flex-direction:column; transform:translateX(-100%); transition:transform .22s ease; }
+html.sb-open .sidebar{ transform:none; }
+.sidebar nav{ display:flex; flex-direction:column; gap:2px; }
+.sidebar nav a{ padding:9px 12px; border-radius:8px; color:var(--dim); font-size:14.5px; font-weight:500; }
+.sidebar nav a:hover{ color:var(--p); text-decoration:none; }
+.sidebar nav a[aria-current="page"]{ background:var(--p-soft); color:var(--text); }
+.theme-btn{ margin-top:auto; display:flex; align-items:center; gap:10px; padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px)); border:1px solid var(--line-str); border-radius:8px; background:none; color:var(--dim); font:500 13.5px var(--body); cursor:pointer; }
+.theme-btn:hover{ border-color:var(--p); color:var(--p); }
+.theme-btn svg{ width:16px; height:16px; }
+.theme-btn .moon{ display:none; }
+:root[data-theme="dark"] .theme-btn .sun{ display:none; }
+:root[data-theme="dark"] .theme-btn .moon{ display:block; }
+.backdrop{ display:none; position:fixed; inset:0; z-index:30; background:rgba(15,12,26,.45); }
+main{ padding-top:calc(var(--bar) + var(--inset)); transition:margin-left .22s ease; }
+.foot{ transition:margin-left .22s ease; }
+@media (min-width:860px){ html.sb-open main, html.sb-open .foot{ margin-left:var(--sb); } }
+@media (max-width:859px){ html.sb-open .backdrop{ display:block; } }
+.wrap{ max-width:1000px; margin:0 auto; padding:0 40px; }
+@media (max-width:640px){ .wrap{ padding:0 18px; } }
 
-  body{
-    font-family:'Inter',sans-serif;
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
+/* hero */
+.hero{ margin-top:32px; position:relative; overflow:hidden; border:1px solid var(--line); border-radius:20px; background:radial-gradient(520px 280px at 100% 0%,var(--g-soft),transparent 70%),radial-gradient(620px 320px at 0% 0%,var(--p-soft),transparent 70%),var(--surface); box-shadow:var(--shadow); }
+.hero-in{ padding:44px 44px 0; display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; }
+@media (max-width:700px){ .hero-in{ grid-template-columns:1fr; gap:22px; padding:30px 22px 0; } }
+.photo{ width:132px; height:132px; border-radius:50%; object-fit:cover; background:var(--card); border:4px solid var(--bg); box-shadow:0 0 0 3px var(--p-mid),var(--shadow); display:block; }
+.kicker{ font:500 12.5px var(--mono); color:var(--g-text); letter-spacing:.02em; }
+.hero h1{ font-size:clamp(34px,5.5vw,54px); font-weight:700; line-height:1.05; letter-spacing:-.015em; margin:6px 0 10px; }
+.hero .lead{ color:var(--dim); font-size:17px; max-width:56ch; }
+.btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+.btn{ display:inline-flex; align-items:center; padding:11px 20px; border-radius:10px; font:500 14px var(--body); background:var(--g); color:var(--g-ink); border:1px solid var(--g); transition:transform .15s ease,box-shadow .15s ease; }
+.btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px -6px var(--g); text-decoration:none; }
+.btn.sec{ background:var(--card); color:var(--text); border-color:var(--line-str); }
+.btn.sec:hover{ border-color:var(--p); color:var(--p); box-shadow:none; }
+.strata{ display:block; width:100%; height:70px; margin-top:34px; animation:reveal 1.5s ease-out both; }
+.strata path{ stroke:var(--line-str); stroke-width:1; vector-effect:non-scaling-stroke; }
+.strata path:nth-child(1){ fill:var(--p-soft); } .strata path:nth-child(2){ fill:var(--g-soft); }
+.strata path:nth-child(3){ fill:var(--p-mid); fill-opacity:.55; } .strata path:nth-child(4){ fill:var(--g-mid); fill-opacity:.55; }
+@keyframes reveal{ from{ clip-path:inset(0 100% 0 0); } to{ clip-path:inset(0); } }
 
-  ::selection{background:var(--oxide);color:var(--surface);}
+/* sticky section nav */
+.snav{ position:sticky; top:calc(var(--bar) + var(--inset)); z-index:20; margin-top:22px; padding:10px 0; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.snav .wrap{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+.snav .wrap::-webkit-scrollbar{ display:none; }
+.snav a{ flex:none; padding:7px 14px; border-radius:99px; font-size:13.5px; font-weight:500; color:var(--dim); transition:background .15s,color .15s; }
+.snav a:hover{ color:var(--p); text-decoration:none; }
+.snav a.on{ background:var(--p-soft); color:var(--p); }
 
-  a{color:var(--oxide);text-decoration:none;transition:color .2s ease;}
-  a:hover{color:var(--verdigris);}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--verdigris);outline-offset:3px;}
+/* sections */
+section{ padding:56px 0 8px; }
+.sec-head{ margin-bottom:26px; }
+.sec-head .kicker{ color:var(--p); }
+.sec-head h2{ font-size:clamp(26px,3.4vw,34px); margin-top:4px; }
+.sec-head p{ margin-top:8px; color:var(--dim); font-size:15px; max-width:60ch; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:18px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:var(--shadow); transition:transform .18s ease,border-color .18s ease; display:flex; flex-direction:column; }
+.card:hover{ transform:translateY(-3px); border-color:var(--p-mid); }
+.card h3{ font-size:20px; line-height:1.3; font-weight:600; }
+.card p{ margin-top:8px; font-size:14.5px; color:var(--dim); }
+.card .more{ margin-top:auto; padding-top:16px; font-size:14px; font-weight:500; }
+.card.wide{ grid-column:1/-1; }
+a.card{ color:var(--text); } a.card:hover{ text-decoration:none; }
+.tag{ display:inline-block; align-self:flex-start; font:500 11.5px var(--mono); padding:3px 10px; border-radius:99px; background:var(--g-soft); color:var(--g-text); margin-bottom:10px; }
+.tag.past{ background:var(--p-soft); color:var(--dim); }
+.tag.warn{ background:var(--p-soft); color:var(--p); }
 
-  .mono{font-family:'IBM Plex Mono', monospace;letter-spacing:.04em;}
-  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+figure{ margin:0 0 16px; }
+figure img{ display:block; width:100%; aspect-ratio:4/3; object-fit:contain; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+figure img.ph{ object-fit:cover; }
+figcaption{ margin-top:7px; font-size:12.5px; color:var(--faint); }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.two figure{ margin:0; }
+@media (max-width:560px){ .two{ grid-template-columns:1fr; } }
+.banner img{ aspect-ratio:16/7; }
 
-  .rail{
-    position:fixed;
-    top:0; left:0; bottom:0;
-    width:38px;
-    display:none;
-    flex-direction:column;
-    border-right:1px solid var(--line);
-    z-index:20;
-    background:var(--paper);
-  }
-  .rail-band{
-    flex:1;
-    position:relative;
-    border-bottom:1px solid var(--line);
-    display:block;
-    opacity:.55;
-    transition:opacity .25s ease, background .25s ease;
-  }
-  .rail-band span{
-    position:absolute;
-    left:50%; top:50%;
-    transform:translate(-50%,-50%) rotate(180deg);
-    writing-mode:vertical-rl;
-    font-size:.62rem;
-    color:var(--ink-soft);
-    letter-spacing:.12em;
-  }
-  .rail-band:hover{opacity:.85;}
-  .rail-band.active{opacity:1;}
-  .rail-band.active span{color:var(--ink);font-weight:500;}
+/* timeline */
+.tl{ list-style:none; margin:0; padding:0 0 0 30px; border-left:2px solid var(--line-str); display:flex; flex-direction:column; gap:18px; }
+.tl li{ position:relative; }
+.tl li::before{ content:""; position:absolute; left:-39px; top:26px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--line-str); }
+.tl li.on::before{ background:var(--g); border-color:var(--g); box-shadow:0 0 0 5px var(--g-soft); }
+.tl .card .org{ color:var(--dim); font-size:15px; margin-top:2px; }
+.tl .card p{ margin-top:10px; }
 
-  @media(min-width:980px){
-    .rail{display:flex;}
-    body{padding-left:38px;}
-  }
+/* skills */
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.chips span{ font:500 12.5px var(--mono); padding:5px 11px; border-radius:99px; background:var(--p-soft); color:var(--p); border:1px solid var(--p-mid); }
 
-  header{
-    position:relative;
-    padding:88px 0 64px;
-    overflow:hidden;
-    border-bottom:1px solid var(--line);
-    background:linear-gradient(180deg, var(--paper) 0%, #e4dabf 100%);
-  }
-  .strata-bg{position:absolute;inset:0;opacity:.6;pointer-events:none;}
+.cta{ margin-top:56px; padding:40px; border-radius:20px; text-align:center; border:1px solid var(--line); background:radial-gradient(500px 240px at 50% 0%,var(--g-soft),transparent 75%),var(--surface); }
+.cta h2{ font-size:clamp(24px,3vw,32px); }
+.cta p{ margin:8px auto 0; color:var(--dim); max-width:46ch; font-size:15px; }
+.cta .btns{ justify-content:center; }
 
-  .hero-inner{
-    position:relative;
-    display:grid;
-    grid-template-columns:auto 1fr;
-    gap:36px;
-    align-items:center;
-  }
+.foot{ margin-top:56px; border-top:1px solid var(--line); padding:22px 0 28px; font-size:13px; color:var(--faint); }
+.foot .wrap{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.foot a{ color:var(--dim); margin-left:16px; } .foot a:first-child{ margin-left:0; }
 
-  .hero-photo{
-    width:132px;height:132px;
-    border-radius:6px;
-    object-fit:cover;
-    border:1px solid var(--line);
-    box-shadow:0 12px 26px rgba(42,36,23,.18);
-  }
-
-  .eyebrow{font-size:.72rem;color:var(--verdigris);text-transform:uppercase;margin-bottom:14px;}
-
-  h1{
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:700;
-    font-size:clamp(2.1rem, 5vw, 3.1rem);
-    letter-spacing:-.01em;
-    color:var(--ink);
-  }
-
-  .role-line{margin-top:14px;color:var(--ink-soft);font-size:1.02rem;max-width:56ch;}
-  .role-line .sep{color:var(--muted);padding:0 8px;}
-
-  @media(max-width:640px){
-    .hero-inner{grid-template-columns:1fr;text-align:left;}
-    header{padding:64px 0 48px;}
-  }
-
-  section{padding:56px 0;border-bottom:1px solid var(--line);}
-  section:last-of-type{border-bottom:none;}
-
-  .stratum{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
-  .stratum-swatch{width:22px;height:10px;border-radius:2px;flex-shrink:0;}
-  .stratum-label{font-size:.72rem;text-transform:uppercase;color:var(--muted);}
-  h2{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:1.5rem;
-    font-weight:600;
-    color:var(--ink);
-    margin-top:2px;
-  }
-
-  #about    .stratum-swatch{background:var(--oxide);}
-  #research .stratum-swatch{background:var(--verdigris);}
-  #projects .stratum-swatch{background:var(--clay);}
-  #skills   .stratum-swatch{background:var(--slate-blue);}
-  #outreach .stratum-swatch{background:var(--plum);}
-  #contact  .stratum-swatch{background:var(--oxide-soft);}
-
-  .lede{color:var(--ink-soft);max-width:70ch;font-size:1.02rem;}
-
-  .card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:24px;
-    margin-top:18px;
-    box-shadow:0 1px 2px rgba(42,36,23,.04);
-    opacity:0;
-    transform:translateY(14px);
-    transition:opacity .5s ease, transform .5s ease;
-  }
-  .card.in-view{opacity:1;transform:translateY(0);}
-
-  .card h3{font-family:'Space Grotesk',sans-serif;font-size:1.08rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
-  .card p{color:var(--ink-soft);font-size:.96rem;}
-
-  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-  .card-grid .card{margin-top:0;}
-  @media(max-width:700px){.card-grid{grid-template-columns:1fr;}}
-
-  .launch-button{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    margin-top:14px;
-    padding:9px 16px;
-    border:1px solid var(--oxide-soft);
-    border-radius:6px;
-    color:var(--oxide);
-    font-size:.9rem;
-    font-weight:500;
-  }
-  .launch-button:hover{background:var(--oxide);color:var(--surface);border-color:var(--oxide);}
-
-  .status{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.68rem;
-    padding:3px 9px;
-    border-radius:20px;
-    margin-bottom:10px;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-  }
-  .status.live{background:rgba(63,107,87,.12);color:var(--verdigris);border:1px solid rgba(63,107,87,.35);}
-  .status.waking{background:rgba(138,106,61,.13);color:var(--clay);border:1px solid rgba(138,106,61,.35);}
-  .status.offline{background:rgba(161,72,30,.1);color:var(--oxide);border:1px solid rgba(161,72,30,.3);}
-  .status .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
-
-  .skill-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:18px;}
-  .skill-row .card p b{color:var(--ink);}
-
-  #contact ul{list-style:none;}
-  #contact li{margin-bottom:10px;font-size:.98rem;}
-  #contact li span{color:var(--muted);display:inline-block;width:84px;}
-
-  footer{text-align:center;padding:32px 0 48px;color:var(--muted);font-size:.8rem;}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    .card{opacity:1;transform:none;transition:none;}
-  }
+.js .rv{ opacity:0; transform:translateY(16px); transition:opacity .55s ease,transform .55s ease; }
+.js .rv.in{ opacity:1; transform:none; }
 </style>
 </head>
 <body>
 
-  <nav class="rail" aria-label="Section navigation">
-    <a class="rail-band" data-target="about" href="#about" style="background:rgba(161,72,30,.10)"><span>ABOUT</span></a>
-    <a class="rail-band" data-target="research" href="#research" style="background:rgba(63,107,87,.10)"><span>RESEARCH</span></a>
-    <a class="rail-band" data-target="projects" href="#projects" style="background:rgba(138,106,61,.12)"><span>PROJECTS</span></a>
-    <a class="rail-band" data-target="skills" href="#skills" style="background:rgba(74,100,131,.10)"><span>SKILLS</span></a>
-    <a class="rail-band" data-target="outreach" href="#outreach" style="background:rgba(122,77,99,.10)"><span>OUTREACH</span></a>
-    <a class="rail-band" data-target="contact" href="#contact" style="background:rgba(201,138,92,.12)"><span>CONTACT</span></a>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+  </button>
+  <a href="/" class="logo"><img src="/favicon.png" alt="" onerror="this.style.display='none'"><span>EAFTADA<i>.COM</i></span></a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <nav aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/geotools/">Geotools</a>
+    <a href="/rsas-lab/">RSAS Lab</a>
+    <a href="/about/" aria-current="page">About</a>
+    <a href="/about/#contact">Contact</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button">
+    <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>
+    <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
+    <span id="themeLabel">Light mode</span>
+  </button>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-in">
+        <img class="photo" src="1000031502%20(1).jpg" alt="Portrait of Eaftada Tasin Eafti" onerror="this.style.visibility='hidden'">
+        <div>
+          <span class="kicker">Geology and Mining · University of Barishal</span>
+          <h1>Eaftada Tasin Eafti</h1>
+          <p class="lead">I work on geomorphology, hydrogeology, and geospatial analysis, and I build free geoscience tools that run in the browser.</p>
+          <div class="btns">
+            <a class="btn" href="mailto:e.tasin02@gmail.com">Email me</a>
+            <a class="btn sec" href="https://www.linkedin.com/in/eaftada-tasin-eafti-566ba528b/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn sec" href="https://github.com/Etasin16" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+      <svg class="strata" viewBox="0 0 960 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 14 C160 4 320 24 480 14 S800 4 960 16 V70 H0Z"/>
+        <path d="M0 26 C160 16 320 36 480 26 S800 16 960 28 V70 H0Z"/>
+        <path d="M0 40 C160 30 320 50 480 40 S800 30 960 42 V70 H0Z"/>
+        <path d="M0 55 C160 45 320 65 480 55 S800 45 960 57 V70 H0Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <nav class="snav" aria-label="On this page">
+    <div class="wrap">
+      <a href="#research">Research</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#outreach">Outreach</a><a href="#contact">Contact</a>
+    </div>
   </nav>
 
-  <header>
-    <svg class="strata-bg" viewBox="0 0 920 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,220 C 200,200 300,240 460,215 C 620,190 750,225 920,205 L920,260 L0,260 Z" fill="#e4dabf"/>
-      <path d="M0,190 C 220,215 320,175 480,195 C 640,215 780,180 920,200 L920,260 L0,260 Z" fill="#ddd0b2" opacity=".8"/>
-    </svg>
-    <div class="wrap hero-inner">
-      <img class="hero-photo" src="1000031502 (1).jpg" alt="Portrait of Eaftada Tasin Eafti">
-      <div>
-        <div class="eyebrow mono">Geology & Mining · University of Barishal</div>
-        <h1>Eaftada Tasin Eafti</h1>
-        <p class="role-line">Regional Volunteer at Durbin <span class="sep">/</span> IT Coordinator at UBGS <span class="sep">/</span> Former IT Manager at TLC</p>
-      </div>
-    </div>
-  </header>
+  <div class="wrap">
 
-  <main class="wrap">
-
-    <section id="about">
-      <div class="stratum">
-        <span class="stratum-swatch"></span>
-        <span class="stratum-label mono">Stratum 01</span>
-      </div>
-      <h2>About</h2>
-      <div class="card">
-        <p>I'm a 4th-year BSc student in Geology and Mining at the University of Barishal, Bangladesh, with research interests in geomorphology, hydrogeology, and the application of geospatial tools to earth science problems.</p>
-        <p style="margin-top:14px;">During my undergraduate studies I contributed to two peer-reviewed publications indexed on ScienceDirect - one examining geomorphic index alterations in a coastal river system in Bangladesh, and another on hydrogeochemical characterisation of groundwater in coastal Bangladesh. My contributions involved geospatial figure preparation and graphical data visualisation, for which I was acknowledged by name in both papers. Working inside active research teams at this stage has given me a direct look at how field data becomes published scientific work.</p>
-        <p style="margin-top:14px;">Alongside my academic work, I built and operated a radio astronomy telescope that successfully detected the 21 cm Hydrogen Line emission of the Milky Way - an independent project spanning hardware construction, signal processing, and observational data interpretation. I've also developed several open-access geoscience tools, including a QFL Ternary Diagram Builder and Lithora, a web application for geochemical index calculations and data visualisation, built in Python. </p>
-        <p style="margin-top:14px;">I work with ArcGIS for spatial analysis and GIS mapping, and Python for data processing and application development - most recently learning PyVista and GemPy for 3D geological modelling and visualisation. I serve as IT Coordinator at the University of Barishal Geological Society and as a Regional Volunteer at Durbin, an astronomical society focused on public science outreach and community engagement.</p>
+    <section id="research">
+      <div class="sec-head rv"><span class="kicker">Research</span><h2>Published work</h2><p>Acknowledged by name in two ScienceDirect-indexed papers for geospatial figure preparation and data visualisation.</p></div>
+      <div class="grid">
+        <article class="card rv">
+          <figure>
+            <img src="RsFig1.png" alt="Figure from the geomorphic index study of a coastal river system in Bangladesh" loading="lazy" decoding="async" onerror="this.closest('figure').style.display='none'">
+            <figcaption>Figure prepared for this paper.</figcaption>
+          </figure>
+          <span class="tag past">Geomorphology</span>
+          <h3>Geomorphic index alterations and socioeconomic implications: a case study of a coastal river system in Bangladesh</h3>
+          <p>Acknowledged for geospatial figures and graphical outputs.</p>
+          <a class="more" href="https://www.sciencedirect.com/science/article/pii/S259006172500047X" target="_blank" rel="noopener">View on ScienceDirect →</a>
+        </article>
+        <article class="card rv">
+          <figure>
+            <img src="RsFig2.png" alt="Figure from the groundwater hydrogeochemistry study in Amtali Upazila, Barguna" loading="lazy" decoding="async" onerror="this.closest('figure').style.display='none'">
+            <figcaption>Figure prepared for this paper.</figcaption>
+          </figure>
+          <span class="tag past">Hydrogeochemistry</span>
+          <h3>Hydrogeochemical characterization and quality assessment of groundwater resources in Amtali Upazila, Barguna: a study of coastal Bangladesh</h3>
+          <p>Acknowledged for graphical data visualisation.</p>
+          <a class="more" href="https://www.sciencedirect.com/science/article/pii/S2451912X2500025X" target="_blank" rel="noopener">View on ScienceDirect →</a>
+        </article>
       </div>
     </section>
 
-    <section id="research">
-      <div class="stratum">
-        <span class="stratum-swatch"></span>
-        <span class="stratum-label mono">Stratum 02</span>
-      </div>
-      <h2>Research Contributions</h2>
-      <p class="lede">Acknowledged by name in two peer-reviewed publications indexed on ScienceDirect, for data visualisation and figure preparation during undergraduate research.</p>
-
-      <div class="card">
-        <h3>Geomorphic index alterations and socioeconomic implications: a case study of a coastal river system in Bangladesh</h3>
-        <p>Contributed geospatial figures and graphical outputs used in the analysis.</p>
-        <a href="https://www.sciencedirect.com/science/article/pii/S259006172500047X" target="_blank" class="launch-button">📚 View publication</a>
-      </div>
-
-      <div class="card">
-        <h3>Hydrogeochemical characterization and quality assessment of groundwater resources in Amtali Upazila, Barguna: a study of coastal Bangladesh</h3>
-        <p>Contributed graphical data visualisation supporting the hydrogeochemical analysis.</p>
-        <a href="https://www.sciencedirect.com/science/article/pii/S2451912X2500025X" target="_blank" class="launch-button">📚 View publication</a>
-      </div>
+    <section id="experience">
+      <div class="sec-head rv"><span class="kicker">Experience</span><h2>Work experience</h2></div>
+      <ol class="tl">
+        <li class="on rv"><div class="card">
+          <span class="tag">Current</span>
+          <h3>Founder and Developer</h3>
+          <div class="org">Eaftada.com</div>
+          <p>Built and maintain this site, including the <a href="/geotools/">Geotools</a> in-browser geoscience tools and the open research archive.</p>
+        </div></li>
+        <li class="rv"><div class="card">
+          <span class="tag past">Former</span>
+          <h3>IT Coordinator</h3>
+          <div class="org">University of Barishal Geological Society (UBGS)</div>
+          <p>Handled IT and technical coordination for the society’s events and programmes, including promotional design and event-day logistics.</p>
+        </div></li>
+        <li class="rv"><div class="card">
+          <span class="tag past">Former</span>
+          <h3>Regional Volunteer</h3>
+          <div class="org">Durbin</div>
+          <p>Astronomical society focused on public science outreach. Ran public telescope sessions in Barishal.</p>
+        </div></li>
+        <li class="rv"><div class="card">
+          <span class="tag past">Former</span>
+          <h3>IT Manager</h3>
+          <div class="org">TLC</div>
+          <p>Managed all technical work, including graphic design and the creation of exam question papers.</p>
+        </div></li>
+      </ol>
     </section>
 
     <section id="projects">
-      <div class="stratum">
-        <span class="stratum-swatch"></span>
-        <span class="stratum-label mono">Stratum 03</span>
-      </div>
-      <h2>Projects</h2>
-
-      <div class="card">
-        <h3>Radio Astronomy Telescope</h3>
-        <p>A self-built radio telescope that detected the 21 cm Hydrogen Line of the Milky Way — spanning hardware construction, signal processing, and data interpretation.</p>
-        <a href="https://thedailycampus.com/public-university/215873?fbclid=IwdGRjcAMfqQljbGNrAx-pBGV4dG4DYWVtAjExAAEeUp1uaeeg_4SW98PNNdTbdOYEaenXUGKEJX5Y6VjuGuMfiLfOrwcE5k4VDgo_aem_rU0QS1zD_Yq4P7zVODcSAw" target="_blank" class="launch-button">📡 Media coverage</a>
-      </div>
-
-      <div class="card-grid" style="margin-top:18px;">
-        <div class="card">
-          <span class="status offline"><span class="dot"></span>Currently offline</span>
-          <h3>QFL Ternary Builder</h3>
-          <p>A tool for creating QFL ternary diagrams, built with Anvil and Python. Its free-tier hosting has been retired, so the live link is currently down.</p>
-          <a href="https://shy-worthy-grass.anvil.app/" target="_blank" class="launch-button">🚀 Visit anyway</a>
-        </div>
-        <div class="card">
-          <span class="status waking"><span class="dot"></span>Live — slow first load</span>
-          <h3>Lithora Geoscience Toolkit</h3>
-          <p>A Streamlit app for building complex geochemical plots. It's live, but sits on a free tier — the first load after a while asleep can take 20–30 seconds to spin up.</p>
-          <a href="https://lithora.streamlit.app/" target="_blank" class="launch-button">🚀 Launch app</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="status offline"><span class="dot"></span>Currently offline</span>
-        <h3>Litholab</h3>
-        <p>A web app for building the Chemical Index of Alteration (CIA), rainfall plotting, and more. Temporarily down.</p>
-        <a href="https://litholab.xyz/" target="_blank" class="launch-button">🚀 Visit anyway</a>
+      <div class="sec-head rv"><span class="kicker">Projects</span><h2>Things I’ve built</h2></div>
+      <div class="grid">
+        <article class="card wide rv">
+          <span class="tag">Hardware · Signal processing</span>
+          <h3>21 cm hydrogen line radio telescope</h3>
+          <p>A self-built telescope that detected the Milky Way’s neutral hydrogen emission: antenna, receiver, signal processing, and spectrum.</p>
+          <div class="two">
+            <figure>
+              <img class="ph" src="Telescope1.jpg" alt="The self-built radio telescope" loading="lazy" decoding="async" onerror="this.closest('figure').style.display='none'">
+              <figcaption>The telescope.</figcaption>
+            </figure>
+            <figure>
+              <img src="HISpectrum.png" alt="Recorded 21 cm hydrogen line spectrum" loading="lazy" decoding="async" onerror="this.closest('figure').style.display='none'">
+              <figcaption>Recorded hydrogen line spectrum.</figcaption>
+            </figure>
+          </div>
+          <a class="more" href="https://thedailycampus.com/public-university/215873" target="_blank" rel="noopener">Media coverage →</a>
+        </article>
+        <a class="card rv" href="/geotools/">
+          <span class="tag">Live</span>
+          <h3>Geotools</h3>
+          <p>Free in-browser tools for structural geology, mineralogy, geochemistry, and hydrology. Inputs stay in your browser.</p>
+          <span class="more">Open Geotools →</span>
+        </a>
+        <a class="card rv" href="https://lithora.streamlit.app/" target="_blank" rel="noopener">
+          <span class="tag warn">Slow first load</span>
+          <h3>Lithora</h3>
+          <p>Streamlit app for geochemical index calculations and plots. Free hosting, so the first load can take 20–30 seconds.</p>
+          <span class="more">Launch app →</span>
+        </a>
       </div>
     </section>
 
     <section id="skills">
-      <div class="stratum">
-        <span class="stratum-swatch"></span>
-        <span class="stratum-label mono">Stratum 04</span>
-      </div>
-      <h2>Skills</h2>
-
-      <div class="skill-row">
-        <div class="card">
-          <h3>Geospatial & Scientific Computing</h3>
-          <p><b>ArcGIS</b> — spatial analysis, GIS mapping, geospatial figure preparation.<br><br><b>Python</b> — data processing, visualisation, web application development.<br><br><b>Geostatistics</b> — quantitative analysis applied to geological datasets.</p>
-        </div>
-        <div class="card">
-          <h3>3D Geological Modelling</h3>
-          <p><b>GemPy</b> — implicit 3D structural geological modelling.<br><br><b>PyVista</b> — 3D scientific visualisation and mesh analysis in Python.</p>
-        </div>
-        <div class="card">
-          <h3>Scientific Visualisation & Design</h3>
-          <p><b>Photoshop</b> — scientific figure editing and poster design.<br><br><b>Python</b> — Matplotlib and Seaborn for graphs, plots, and charts.<br><br><b>Adobe Animate</b> — basic animation for science communication and outreach content.</p>
-        </div>
+      <div class="sec-head rv"><span class="kicker">Skills</span><h2>Tools and methods</h2></div>
+      <div class="grid">
+        <div class="card rv"><h3>Geospatial and computing</h3>
+          <div class="chips"><span>ArcGIS</span><span>Python</span><span>Geostatistics</span></div>
+          <p>Spatial analysis and mapping, data processing, and web applications.</p></div>
+        <div class="card rv"><h3>3D modelling</h3>
+          <div class="chips"><span>LaMEM.jl</span><span>GemPy</span><span>PyVista</span></div>
+          <p>3D geodynamic modelling in Julia, implicit structural models, and 3D visualisation.</p></div>
+        <div class="card rv"><h3>Visualisation and design</h3>
+          <div class="chips"><span>Matplotlib</span><span>Seaborn</span><span>Photoshop</span><span>Adobe Animate</span></div>
+          <p>Scientific figures, posters, and short outreach animations.</p></div>
+        <div class="card rv"><h3>Electronics</h3>
+          <div class="chips"><span>NodeMCU</span><span>Circuit building</span></div>
+          <p>Hands-on projects, including a spark-gap Tesla coil.</p></div>
       </div>
     </section>
 
     <section id="outreach">
-      <div class="stratum">
-        <span class="stratum-swatch"></span>
-        <span class="stratum-label mono">Stratum 05</span>
-      </div>
-      <h2>Outreach, Events & Community Work</h2>
-
-      <div class="card">
-        <h3>Planetary Parade Observation Camp</h3>
-        <p>As Durbin's regional volunteer, ran public telescope outreach sessions with the Barishal University Physics Club, teaching local students to operate Unistellar and reflecting-mirror telescopes. Sessions included live observation and imaging of the Orion Nebula, Jupiter and its four Galilean moons, Mars, and Saturn — bringing hands-on astronomy to non-specialist audiences.</p>
-      </div>
-
-      <div class="card">
-        <h3>Zoom the Earth 2.0</h3>
-        <p>Arranged by UBGS, YouthMappers BU, and EAGE-BU. Provided IT support, designed promotional materials, and coordinated event-day logistics for this multi-organisational geoscience outreach programme. YouthMappers BU is affiliated with the international YouthMappers network.</p>
-      </div>
-
-      <div class="card">
-        <h3>Geology Night 2023</h3>
-        <p>Annual cultural programme of the Department of Geology and Mining, University of Barishal. Managed technical production, stage lighting, audio-visual systems, and live media operation for the event.</p>
+      <div class="sec-head rv"><span class="kicker">Outreach</span><h2>Events and community</h2></div>
+      <figure class="banner rv">
+        <img class="ph" src="Outreach1.jpg" alt="Public telescope session at the Planetary Parade Observation Camp" loading="lazy" decoding="async" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Planetary Parade Observation Camp.</figcaption>
+      </figure>
+      <div class="grid">
+        <div class="card rv"><h3>Planetary Parade Observation Camp</h3><p>As a Durbin regional volunteer, ran public telescope sessions with the Barishal University Physics Club. Students operated Unistellar and reflector telescopes and observed the Orion Nebula, Jupiter and its Galilean moons, Mars, and Saturn.</p></div>
+        <div class="card rv"><h3>Zoom the Earth 2.0</h3><p>Organised by UBGS, YouthMappers BU, and EAGE-BU. Provided IT support, designed promotional material, and coordinated logistics on the day.</p></div>
+        <div class="card rv"><h3>Geology Night 2023</h3><p>Annual programme of the Department of Geology and Mining. Managed technical production, lighting, audio-visual systems, and live media.</p></div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="stratum">
-        <span class="stratum-swatch"></span>
-        <span class="stratum-label mono">Stratum 06</span>
+    <div class="cta rv" id="contact">
+      <h2>Get in touch</h2>
+      <p>For collaboration, tool suggestions, or questions about the work above.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:e.tasin02@gmail.com">e.tasin02@gmail.com</a>
+        <a class="btn sec" href="https://www.linkedin.com/in/eaftada-tasin-eafti-566ba528b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn sec" href="https://github.com/Etasin16" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <h2>Contact</h2>
-      <div class="card">
-        <ul>
-          <li><span>Email</span><a href="mailto:e.tasin02@gmail.com">e.tasin02@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/eaftada-tasin-eafti-566ba528b/" target="_blank">View profile</a></li>
-          <li><span>GitHub</span><a href="https://github.com/Etasin16" target="_blank">Etasin16</a></li>
-        </ul>
-      </div>
-    </section>
+    </div>
 
-  </main>
+  </div>
+</main>
 
-  <footer>Built by Eaftada Tasin Eafti — Barishal, Bangladesh</footer>
+<footer class="foot">
+  <div class="wrap">
+    <span>© Eaftada, Barishal</span>
+    <span><a href="/about/">About</a><a href="mailto:e.tasin02@gmail.com">Email</a><a href="https://github.com/Etasin16" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
 
-  <script>
-    var cards = document.querySelectorAll('.card');
-    var cardObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          cardObserver.unobserve(entry.target);
-        }
-      });
-    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-    cards.forEach(function(c){cardObserver.observe(c);});
+<script>
+(function(){
+  var d=document.documentElement, mq=matchMedia('(min-width:860px)');
+  var menu=document.getElementById('menuBtn'), side=document.getElementById('sidebar');
+  function sync(){ menu.setAttribute('aria-expanded', d.classList.contains('sb-open')); }
+  function setSb(open){
+    d.classList.toggle('sb-open', open);
+    if(mq.matches){ try{ localStorage.sb = open?'1':'0'; }catch(e){} }
+    sync();
+  }
+  menu.addEventListener('click', function(){ setSb(!d.classList.contains('sb-open')); });
+  document.getElementById('backdrop').addEventListener('click', function(){ setSb(false); });
+  side.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ if(!mq.matches) setSb(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !mq.matches) setSb(false); });
+  mq.addEventListener('change', function(){
+    var open=false; try{ open = mq.matches && localStorage.sb!=='0'; }catch(e){ open=mq.matches; }
+    d.classList.toggle('sb-open', open); sync();
+  });
+  sync();
 
-    var bands = document.querySelectorAll('.rail-band');
-    var sections = document.querySelectorAll('main section');
-    var sectionObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        var id = entry.target.id;
-        var band = document.querySelector('.rail-band[data-target="'+id+'"]');
-        if(!band) return;
-        if(entry.isIntersecting){
-          bands.forEach(function(b){b.classList.remove('active');});
-          band.classList.add('active');
-        }
-      });
-    }, {threshold:.35});
-    sections.forEach(function(s){sectionObserver.observe(s);});
-  </script>
+  var label=document.getElementById('themeLabel');
+  function paint(){ label.textContent = d.dataset.theme==='dark' ? 'Dark mode' : 'Light mode'; }
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var next = d.dataset.theme==='dark' ? 'light' : 'dark';
+    d.dataset.theme = next;
+    try{ localStorage.theme = next; }catch(e){}
+    paint();
+  });
+  paint();
 
+  /* reveal on scroll */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }); },{threshold:.08});
+    rv.forEach(function(el){ ro.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* section nav highlight */
+  var links=document.querySelectorAll('.snav a'), map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.remove('on'); }); var a=map[e.target.id]; if(a) a.classList.add('on'); } });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){ var s=document.getElementById(id); if(s) so.observe(s); });
+  }
+})();
+</script>
 </body>
 </html>
